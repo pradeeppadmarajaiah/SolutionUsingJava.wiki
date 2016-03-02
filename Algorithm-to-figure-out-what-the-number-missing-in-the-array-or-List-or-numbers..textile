@@ -14,12 +14,12 @@ import java.util.List;
  * 
  * @author pradeep
  * 
- *         Answer : SumOfAllNumbers-SumOfPresentNumbers=Missing Number;
+ *Answer : SumOfAllNumbers-SumOfPresentNumbers=Missing Number;
  * 
- *         To GET SumOfAllNumbers : Get the highest number (N) by checking the
- *         length. and use the formula (N*(N+1))/2
+ * To GET SumOfAllNumbers : Get the highest number (N) by checking the
+ * length. and use the formula (N*(N+1))/2
  * 
- *         To GET SumOfPresentNumbers: iterate and add it
+ *To GET SumOfPresentNumbers: iterate and add it
  * 
  * 
  */
