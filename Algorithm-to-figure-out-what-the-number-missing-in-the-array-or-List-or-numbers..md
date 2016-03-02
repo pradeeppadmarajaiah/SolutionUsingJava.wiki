@@ -3,65 +3,65 @@ For
  Example 2 : Array has numbers 0,1,2,3. Missing number is 4
  Example 3 : Array has numbers 1,2,3. Missing number is 0
 
-**_package com.bitiknow.algo;_**
+package com.bitiknow.algo;
 
-**_import java.util.ArrayList;_**
-**_import java.util.Arrays;_**
-**_import java.util.List;_**
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-**_/**_**
- **_* _**
- **_* _**
- **_* @author pradeep_**
- **_* _**
- **_*         Answer : SumOfAllNumbers-SumOfPresentNumbers=Missing Number;_**
- **_* _**
- **_*         To GET SumOfAllNumbers : Get the highest number (N) by checking the_**
- **_*         length. and use the formula (N*(N+1))/2_**
- **_* _**
- **_*         To GET SumOfPresentNumbers: iterate and add it_**
- **_* _**
- **_* _**
- **_*/_**
-**_public class FindMissingNumber {_**
+/**
+ * I have an array of the numbers 1 to 100 in a random number. One of the
+ * numbers is missing. Write an algorithm to figure out what the number is and
+ * what position is missing. *
+ * 
+ * @author pradeep
+ * 
+ *         Answer : SumOfAllNumbers-SumOfPresentNumbers=Missing Number;
+ * 
+ *         To GET SumOfAllNumbers : Get the highest number (N) by checking the
+ *         length. and use the formula (N*(N+1))/2
+ * 
+ *         To GET SumOfPresentNumbers: iterate and add it
+ * 
+ * 
+ */
+public class FindMissingNumber {
 
-	**_/**_**
-	 **_* Before Java 8_**
-	 **_* _**
-	 **_* @param numbers_**
-	 **_* @return_**
-	 **_*/_**
-	**_public static int missingNumber(List<Integer> numbers) {_**
-		**_int sumOfPresentNumbers = 0;_**
-		**_for (Integer integer : numbers) {_**
-			**_sumOfPresentNumbers = sumOfPresentNumbers + integer;_**
-		**_}_**
-		**_int n = numbers.size();_**
-		**_int sumOfAllNumbers = (n * (n + 1)) / 2;_**
-		**_return sumOfAllNumbers - sumOfPresentNumbers;_**
-	**_}_**
+	/**
+	 * Before Java 8
+	 * 
+	 * @param numbers
+	 * @return
+	 */
+	public static int missingNumber(List<Integer> numbers) {
+		int sumOfPresentNumbers = 0;
+		for (Integer integer : numbers) {
+			sumOfPresentNumbers = sumOfPresentNumbers + integer;
+		}
+		int n = numbers.size();
+		int sumOfAllNumbers = (n * (n + 1)) / 2;
+		return sumOfAllNumbers - sumOfPresentNumbers;
+	}
 
-	**_/**_**
-	 **_* Using Java 8 . mapToInt & sum using streams._**
-	 **_* _**
-	 **_* @param numbers_**
-	 **_* @return_**
-	 **_*/_**
-	**_public static int missingNumberJava8(List<Integer> numbers) {_**
-		**_int sumOfPresentNumbers = numbers.stream().mapToInt(i -> i).sum();_**
-		**_int n = numbers.size();_**
-		**_int sumOfAllNumbers = (n * (n + 1)) / 2;_**
-		**_return sumOfAllNumbers - sumOfPresentNumbers;_**
-	**_}_**
+	/**
+	 * Using Java 8 . mapToInt & sum using streams.
+	 * 
+	 * @param numbers
+	 * @return
+	 */
+	public static int missingNumberJava8(List<Integer> numbers) {
+		int sumOfPresentNumbers = numbers.stream().mapToInt(i -> i).sum();
+		int n = numbers.size();
+		int sumOfAllNumbers = (n * (n + 1)) / 2;
+		return sumOfAllNumbers - sumOfPresentNumbers;
+	}
 
-	**_public static void main(String[] args) {_**
-		**_List<Integer> list = new ArrayList<>();_**
-		**_list = Arrays.asList(0, 1, 2, 4);_**
-		**_System.out.println("Missing number is :  " + missingNumber(list));_**
+	public static void main(String[] args) {
+		List<Integer> list = new ArrayList<>();
+		list = Arrays.asList(0, 1, 2, 4);
+		System.out.println("Missing number is :  " + missingNumber(list));
 
-		**_System.out.println("Missing number using Java 8 is : " + missingNumberJava8(list));_**
-	**_}_**
+		System.out.println("Missing number using Java 8 is : " + missingNumberJava8(list));
+	}
 
-**_}_**
-
- 
+}
